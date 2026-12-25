@@ -32,44 +32,49 @@ st.set_page_config(
 # THEME + GLASSMORPHISM DESIGN
 # ---------------------------------------------------------------------
 if "bs_theme" not in st.session_state:
-    st.session_state.bs_theme = "Dark"
+    st.session_state.bs_theme = "Light"
 
 DARK = st.session_state.bs_theme == "Dark"
+SAND = "#DFBFA0"
+TERRACOTTA = "#7A3E28"
+COBALT = "#0c45b0"
+
 if DARK:
-    BG = "#071827"
-    BG_END = "#142D46"
-    SIDEBAR = "#0B2033"
-    PANEL = "rgba(19, 43, 63, 0.82)"
-    PANEL_SOFT = "rgba(28, 57, 78, 0.70)"
-    TEXT = "#F4F8FC"
-    MUTED = "#B1C2D2"
-    BORDER = "rgba(125, 210, 220, 0.22)"
-    ACCENT = "#20BFA9"
-    ACCENT_2 = "#B9A5F5"
-    AQUA = "#69D8E8"
-    CORAL = "#FF8278"
-    GRID = "rgba(170, 210, 230, 0.18)"
+    BG = "#211A17"
+    BG_END = "#34231D"
+    SIDEBAR = "#2A1D19"
+    PANEL = "rgba(62, 43, 34, 0.94)"
+    PANEL_SOFT = "rgba(77, 52, 40, 0.82)"
+    TEXT = "#F7EDE3"
+    MUTED = "#D5BCA8"
+    BORDER = "rgba(223, 191, 160, 0.25)"
+    ACCENT = SAND
+    ACCENT_2 = "#6F9BEA"
+    GRID = "rgba(223, 191, 160, 0.20)"
+    BUTTON_TEXT = "#211A17"
 else:
-    BG = "#EAF3F5"
-    BG_END = "#DCE8F5"
-    SIDEBAR = "#E1EDF2"
-    PANEL = "rgba(255, 255, 255, 0.88)"
-    PANEL_SOFT = "rgba(248, 251, 255, 0.78)"
-    TEXT = "#172F43"
-    MUTED = "#536C80"
-    BORDER = "rgba(41, 104, 132, 0.20)"
-    ACCENT = "#087F78"
-    ACCENT_2 = "#8065C9"
-    AQUA = "#159EB5"
-    CORAL = "#D95F59"
-    GRID = "rgba(41, 104, 132, 0.15)"
+    BG = "#F4E8DC"
+    BG_END = "#EAD5C1"
+    SIDEBAR = "#E8D0BA"
+    PANEL = "rgba(255, 250, 244, 0.94)"
+    PANEL_SOFT = "rgba(245, 231, 216, 0.88)"
+    TEXT = "#38251E"
+    MUTED = "#795D4F"
+    BORDER = "rgba(122, 62, 40, 0.20)"
+    ACCENT = TERRACOTTA
+    ACCENT_2 = COBALT
+    GRID = "rgba(122, 62, 40, 0.16)"
+    BUTTON_TEXT = "#FFFFFF"
 
 st.markdown(
     f"""
     <style>
-    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
 
     :root {{
+        --sand: #DFBFA0;
+        --terracotta: #7A3E28;
+        --cobalt: #0c45b0;
         --bs-bg: {BG};
         --bs-sidebar: {SIDEBAR};
         --bs-panel: {PANEL};
@@ -79,145 +84,114 @@ st.markdown(
         --bs-border: {BORDER};
         --bs-accent: {ACCENT};
         --bs-accent2: {ACCENT_2};
-        --bs-aqua: {AQUA};
-        --bs-coral: {CORAL};
     }}
 
-    html, body, [class*="css"] {{
-        font-family: 'DM Sans', sans-serif;
-        color: var(--bs-text);
-    }}
+    html, body, [class*="css"] {{ font-family: 'DM Sans', sans-serif; color: var(--bs-text); }}
     .stApp {{
         background:
-            radial-gradient(ellipse at 8% 4%, rgba(32,191,169,.25), transparent 32%),
-            radial-gradient(ellipse at 88% 10%, rgba(185,165,245,.24), transparent 30%),
-            radial-gradient(ellipse at 72% 82%, rgba(105,216,232,.14), transparent 34%),
-            linear-gradient(145deg, {BG} 0%, {BG} 48%, {BG_END} 100%);
+          radial-gradient(ellipse at 90% 0%, rgba(12,69,176,.12), transparent 28%),
+          radial-gradient(ellipse at 4% 28%, rgba(122,62,40,.12), transparent 27%),
+          linear-gradient(135deg, {BG} 0%, {BG_END} 100%);
     }}
     [data-testid="stHeader"] {{ background: transparent; }}
     #MainMenu, footer {{ visibility: hidden; }}
-    .block-container {{ padding-top: 2rem; padding-bottom: 3rem; max-width: 1500px; }}
+    .block-container {{ max-width: 1460px; padding-top: 2.2rem; padding-bottom: 4rem; }}
 
     [data-testid="stSidebar"] {{
         background: linear-gradient(180deg, {SIDEBAR} 0%, {BG} 100%);
-        border-right: 1px solid var(--bs-border);
+        border-right: 1px solid {BORDER};
     }}
-    [data-testid="stSidebar"] * {{ color: var(--bs-text); }}
+    [data-testid="stSidebar"] > div:first-child {{ padding-top: 1.8rem; }}
+    [data-testid="stSidebar"] * {{ color: {TEXT}; }}
+    [data-testid="stSidebar"] [data-testid="stRadio"] > label {{ display:none; }}
+    [data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] {{ gap: 5px; }}
     [data-testid="stSidebar"] [data-testid="stRadio"] label {{
-        border: 1px solid transparent;
-        border-radius: 13px;
-        padding: 8px 12px;
-        margin: 3px 0;
-        transition: all .2s ease;
+        border: 1px solid transparent; border-radius: 10px;
+        padding: 9px 12px; margin: 1px 0; transition: all .18s ease;
     }}
     [data-testid="stSidebar"] [data-testid="stRadio"] label:hover {{
-        background: rgba(32,191,169,.16);
-        border-color: rgba(105,216,232,.34);
+        background: rgba(12,69,176,.10); border-color: rgba(12,69,176,.22);
     }}
     [data-testid="stSidebar"] [data-testid="stRadio"] label:has(input:checked) {{
-        background: linear-gradient(110deg, rgba(32,191,169,.22), rgba(185,165,245,.16));
-        border-color: rgba(105,216,232,.42);
-        box-shadow: inset 3px 0 0 var(--bs-accent);
+        background: COBALT_{BG}; border-color: rgba(12,69,176,.28);
+        box-shadow: inset 3px 0 0 #0c45b0;
     }}
 
-    h1, h2, h3, h4 {{
-        font-family: 'Manrope', sans-serif;
-        color: var(--bs-text);
-        letter-spacing: -.5px;
-    }}
-    p, li, [data-testid="stMarkdownContainer"] {{
-        color: var(--bs-text);
-    }}
-    .bs-brand {{
-        display:flex; align-items:center; gap:12px; padding:8px 4px 20px;
-    }}
+    h1, h2, h3, h4 {{ font-family: 'Manrope', sans-serif; color: var(--bs-text); letter-spacing: -.6px; }}
+    p, li, [data-testid="stMarkdownContainer"] {{ color: var(--bs-text); }}
+    .bs-brand {{ display:flex; align-items:center; gap:12px; padding:7px 4px 24px; }}
     .bs-brand-mark {{
-        width:48px; height:48px; border-radius:16px; display:flex;
-        align-items:center; justify-content:center; font-size:25px;
-        background:linear-gradient(135deg, rgba(32,191,169,.34), rgba(185,165,245,.34), rgba(105,216,232,.22));
-        border:1px solid rgba(105,216,232,.42);
-        box-shadow:0 8px 28px rgba(32,191,169,.16);
-        box-shadow:0 8px 28px rgba(0,0,0,.16);
+        width:48px; height:48px; border-radius:14px; display:flex; align-items:center;
+        justify-content:center; font-size:24px; background:#0c45b0; color:white;
+        box-shadow:0 8px 20px rgba(12,69,176,.22);
     }}
-    .bs-brand-name {{
-        font:800 21px 'Manrope'; letter-spacing:-.7px; color:var(--bs-text);
-    }}
-    .bs-brand-sub {{
-        color:var(--bs-muted); font-size:9px; letter-spacing:1.6px;
-        text-transform:uppercase;
-    }}
+    .bs-brand-name {{ font:800 21px 'Manrope'; letter-spacing:-.8px; color:{TEXT}; }}
+    .bs-brand-sub {{ color:{MUTED}; font-size:9px; letter-spacing:1.45px; text-transform:uppercase; }}
     .bs-eyebrow {{
-        color:var(--bs-accent); text-transform:uppercase; letter-spacing:2px;
-        font-size:10px; font-weight:700; margin-bottom:8px;
+        color:{ACCENT}; text-transform:uppercase; letter-spacing:2.2px;
+        font-size:10px; font-weight:800; margin-bottom:9px;
     }}
     .bs-hero {{
-        font:800 clamp(28px, 3vw, 42px) 'Manrope';
-        letter-spacing:-1.5px; line-height:1.12; color:var(--bs-text);
-        margin:0 0 9px;
+        font:800 clamp(30px, 3.2vw, 46px) 'Manrope'; letter-spacing:-1.8px;
+        line-height:1.08; color:{TEXT}; margin:0 0 10px;
     }}
-    .bs-subtitle {{ color:var(--bs-muted); font-size:14px; margin-bottom:20px; }}
+    .bs-subtitle {{ color:{MUTED}; font-size:14px; margin-bottom:24px; max-width:760px; }}
     .bs-glass {{
         background:var(--bs-panel); border:1px solid var(--bs-border);
-        border-radius:20px; padding:20px 21px;
-        box-shadow:0 14px 38px rgba(0,0,0,.10), inset 0 1px 0 rgba(255,255,255,.04);
-        backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
-        animation:bsIn .45s ease both;
+        border-radius:16px; padding:20px 22px;
+        box-shadow:0 12px 30px rgba(65,39,26,.07);
+        animation:bsIn .35s ease both;
     }}
     .bs-glass-soft {{
         background:var(--bs-panel-soft); border:1px solid var(--bs-border);
-        border-radius:17px; padding:17px 18px;
-        backdrop-filter:blur(14px);
+        border-radius:14px; padding:16px 18px;
     }}
-    .bs-section-title {{
-        font:700 16px 'Manrope'; color:var(--bs-text); margin-bottom:5px;
-    }}
+    .bs-section-title {{ font:800 15px 'Manrope'; color:var(--bs-text); margin-bottom:5px; }}
     .bs-section-note {{ color:var(--bs-muted); font-size:11px; margin-bottom:14px; }}
-    .bs-divider {{ height:1px; background:var(--bs-border); margin:17px 0; }}
-    @keyframes bsIn {{
-        from {{ opacity:0; transform:translateY(7px); }}
-        to {{ opacity:1; transform:translateY(0); }}
-    }}
+    .bs-divider {{ height:1px; background:var(--bs-border); margin:18px 0; }}
+    @keyframes bsIn {{ from {{ opacity:0; transform:translateY(5px); }} to {{ opacity:1; transform:translateY(0); }} }}
 
+    /* Strong, intentional accent hierarchy */
     div.stButton > button, div.stDownloadButton > button,
     [data-testid="stFormSubmitButton"] > button {{
-        border-radius:12px; border:1px solid rgba(105,216,232,.48);
-        background:linear-gradient(115deg, #087F78 0%, #159EB5 55%, #8065C9 100%);
-        color:white; font-weight:700; padding:.62rem 1rem;
-        transition:transform .18s ease, box-shadow .18s ease;
+        border-radius:9px; border:1px solid #0c45b0;
+        background:#0c45b0; color:#fff; font-weight:700;
+        padding:.68rem 1.05rem; transition:all .18s ease;
     }}
     div.stButton > button:hover, div.stDownloadButton > button:hover,
     [data-testid="stFormSubmitButton"] > button:hover {{
-        transform:translateY(-2px);
-        box-shadow:0 10px 28px rgba(32,191,169,.30);
-        border-color:rgba(255,255,255,.55); color:white;
+        background:#08388F; border-color:#08388F; color:#fff;
+        transform:translateY(-1px); box-shadow:0 8px 18px rgba(12,69,176,.20);
     }}
-    div[data-baseweb="select"] > div,
-    div[data-baseweb="input"] > div,
+    div[data-baseweb="select"] > div, div[data-baseweb="input"] > div,
     div[data-baseweb="textarea"] > div {{
-        background:var(--bs-panel-soft); border-color:var(--bs-border);
-        border-radius:11px;
+        background:var(--bs-panel); border:1px solid var(--bs-border); border-radius:9px;
     }}
     input, textarea {{ color:var(--bs-text) !important; }}
     label, [data-testid="stWidgetLabel"] p {{ color:var(--bs-muted) !important; }}
     [data-testid="stDataFrame"], [data-testid="stTable"] {{
-        border:1px solid var(--bs-border); border-radius:14px; overflow:hidden;
+        border:1px solid var(--bs-border); border-radius:12px; overflow:hidden;
     }}
     [data-testid="stFileUploader"] section {{
-        background:var(--bs-panel-soft); border:1px dashed rgba(110,231,210,.42);
-        border-radius:16px;
+        background:var(--bs-panel-soft); border:1px dashed #7A3E28; border-radius:13px;
     }}
     [data-testid="stTabs"] button {{ color:var(--bs-muted); }}
-    [data-testid="stTabs"] button[aria-selected="true"] {{ color:var(--bs-accent); }}
-    .stAlert {{ border-radius:13px; }}
+    [data-testid="stTabs"] button[aria-selected="true"] {{
+        color:#0c45b0; border-bottom-color:#0c45b0;
+    }}
+    .stAlert {{ border-radius:11px; border-left-width:4px; }}
     [data-testid="stMetric"] {{
-        background:linear-gradient(145deg, var(--bs-panel), var(--bs-panel-soft));
-        border:1px solid var(--bs-border);
-        border-radius:17px; padding:15px 17px;
-        box-shadow:0 10px 28px rgba(0,0,0,.09), inset 0 1px 0 rgba(255,255,255,.12);
+        background:var(--bs-panel); border:1px solid var(--bs-border);
+        border-radius:14px; padding:16px 18px;
+        box-shadow:0 9px 24px rgba(65,39,26,.06);
         position:relative; overflow:hidden;
     }}
-    [data-testid="stMetricLabel"] p {{ color:var(--bs-muted) !important; }}
-    [data-testid="stMetricValue"] {{ color:var(--bs-text) !important; font-family:'Manrope'; }}
+    [data-testid="stMetric"]:after {{
+        content:""; position:absolute; left:0; top:0; bottom:0; width:4px;
+        background:linear-gradient(180deg, #0c45b0, #7A3E28);
+    }}
+    [data-testid="stMetricLabel"] p {{ color:var(--bs-muted) !important; font-weight:600; }}
+    [data-testid="stMetricValue"] {{ color:var(--bs-text) !important; font-family:'Manrope'; font-weight:800; }}
     hr {{ border-color:var(--bs-border); }}
     </style>
     """,
@@ -360,13 +334,14 @@ def overview_page(data):
 
 
 def show(fig, ax, title, xlabel, ylabel):
-    ax.set_title(title, color=TEXT)
+    ax.set_title(title, color=TEXT, fontsize=12, fontweight="bold", pad=14)
     ax.set_xlabel(xlabel, color=MUTED)
     ax.set_ylabel(ylabel, color=MUTED)
     ax.tick_params(colors=MUTED)
     ax.set_facecolor((0, 0, 0, 0))
     fig.patch.set_alpha(0)
-    ax.grid(axis="y", alpha=0.22, color=GRID)
+    ax.grid(axis="y", alpha=0.24, color=GRID, linewidth=0.8)
+    ax.set_axisbelow(True)
     if ax.get_legend_handles_labels()[0]:
         legend = ax.legend(frameon=False)
         if legend:
@@ -390,9 +365,9 @@ def charts_page(data):
         return
 
     colors = {
-        "Never smoker": "#20BFA9" if DARK else "#087F78",
-        "Former smoker": "#B9A5F5" if DARK else "#8065C9",
-        "Current smoker": "#FF8278" if DARK else "#D95F59",
+        "Never smoker": "#0c45b0",
+        "Former smoker": "#DFBFA0",
+        "Current smoker": "#7A3E28",
     }
     left, right = st.columns(2)
 
