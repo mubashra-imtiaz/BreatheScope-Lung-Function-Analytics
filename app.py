@@ -44,6 +44,13 @@ BREATHESCOPE_CSS = """
 [data-testid="stSidebar"] * {
     color: #EAF2EC;
 }
+[data-testid="stSidebar"] [data-testid="stWidgetLabel"] *,
+[data-testid="stSidebar"] label {
+    color: #EAF2EC !important;
+}
+input[type="checkbox"], input[type="radio"] {
+    accent-color: #F0C34E !important;
+}
 [data-testid="stSidebar"] h1,
 [data-testid="stSidebar"] h2 {
     color: var(--bs-celadon) !important;
@@ -67,7 +74,14 @@ p, label, [data-testid="stMarkdownContainer"] {
 [data-testid="stMetric"] label,
 [data-testid="stMetric"] [data-testid="stMetricLabel"] {
     color: #26384A !important;
-    font-weight: 650;
+    font-weight: 700;
+}
+[data-testid="stMetric"] * {
+    color: #101629 !important;
+}
+[data-testid="stMetric"] [data-testid="stMetricValue"] *,
+[data-testid="stMetric"] [data-testid="stMetricLabel"] * {
+    color: #101629 !important;
 }
 [data-testid="stMetricValue"],
 [data-testid="stMetricDelta"] {
@@ -114,6 +128,13 @@ hr {
 }
 [data-testid="stAlert"] {
     border-radius: 12px;
+    background: #EAF1FA !important;
+}
+[data-testid="stAlert"] *,
+[data-testid="stAlert"] p,
+[data-testid="stAlert"] div,
+[data-testid="stAlert"] span {
+    color: #182235 !important;
 }
 [data-testid="stExpander"] {
     background: rgba(184,220,203,.07);
