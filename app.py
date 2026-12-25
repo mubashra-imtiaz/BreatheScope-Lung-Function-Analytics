@@ -36,29 +36,33 @@ if "bs_theme" not in st.session_state:
 
 DARK = st.session_state.bs_theme == "Dark"
 if DARK:
-    BG = "#08131F"
-    BG_END = "#10283A"
-    SIDEBAR = "#0B1B2A"
-    PANEL = "rgba(19, 39, 56, 0.76)"
-    PANEL_SOFT = "rgba(22, 47, 65, 0.60)"
-    TEXT = "#EDF6F8"
-    MUTED = "#9BB0BE"
-    BORDER = "rgba(176, 218, 224, 0.15)"
-    ACCENT = "#6EE7D2"
-    ACCENT_2 = "#8AA8FF"
-    GRID = "rgba(180, 210, 220, 0.12)"
+    BG = "#071827"
+    BG_END = "#142D46"
+    SIDEBAR = "#0B2033"
+    PANEL = "rgba(19, 43, 63, 0.82)"
+    PANEL_SOFT = "rgba(28, 57, 78, 0.70)"
+    TEXT = "#F4F8FC"
+    MUTED = "#B1C2D2"
+    BORDER = "rgba(125, 210, 220, 0.22)"
+    ACCENT = "#20BFA9"
+    ACCENT_2 = "#B9A5F5"
+    AQUA = "#69D8E8"
+    CORAL = "#FF8278"
+    GRID = "rgba(170, 210, 230, 0.18)"
 else:
-    BG = "#EDF4F4"
-    BG_END = "#DDEBEA"
-    SIDEBAR = "#E3EEEE"
-    PANEL = "rgba(255, 255, 255, 0.82)"
-    PANEL_SOFT = "rgba(255, 255, 255, 0.66)"
-    TEXT = "#18313B"
-    MUTED = "#607984"
-    BORDER = "rgba(52, 104, 112, 0.17)"
+    BG = "#EAF3F5"
+    BG_END = "#DCE8F5"
+    SIDEBAR = "#E1EDF2"
+    PANEL = "rgba(255, 255, 255, 0.88)"
+    PANEL_SOFT = "rgba(248, 251, 255, 0.78)"
+    TEXT = "#172F43"
+    MUTED = "#536C80"
+    BORDER = "rgba(41, 104, 132, 0.20)"
     ACCENT = "#087F78"
-    ACCENT_2 = "#5875D8"
-    GRID = "rgba(52, 104, 112, 0.12)"
+    ACCENT_2 = "#8065C9"
+    AQUA = "#159EB5"
+    CORAL = "#D95F59"
+    GRID = "rgba(41, 104, 132, 0.15)"
 
 st.markdown(
     f"""
@@ -75,6 +79,8 @@ st.markdown(
         --bs-border: {BORDER};
         --bs-accent: {ACCENT};
         --bs-accent2: {ACCENT_2};
+        --bs-aqua: {AQUA};
+        --bs-coral: {CORAL};
     }}
 
     html, body, [class*="css"] {{
@@ -83,9 +89,10 @@ st.markdown(
     }}
     .stApp {{
         background:
-            radial-gradient(ellipse at 12% 5%, rgba(53,166,160,.17), transparent 34%),
-            radial-gradient(ellipse at 88% 12%, rgba(103,125,226,.15), transparent 31%),
-            linear-gradient(145deg, {BG} 0%, {BG} 58%, {BG_END} 100%);
+            radial-gradient(ellipse at 8% 4%, rgba(32,191,169,.25), transparent 32%),
+            radial-gradient(ellipse at 88% 10%, rgba(185,165,245,.24), transparent 30%),
+            radial-gradient(ellipse at 72% 82%, rgba(105,216,232,.14), transparent 34%),
+            linear-gradient(145deg, {BG} 0%, {BG} 48%, {BG_END} 100%);
     }}
     [data-testid="stHeader"] {{ background: transparent; }}
     #MainMenu, footer {{ visibility: hidden; }}
@@ -104,12 +111,13 @@ st.markdown(
         transition: all .2s ease;
     }}
     [data-testid="stSidebar"] [data-testid="stRadio"] label:hover {{
-        background: rgba(110,231,210,.10);
-        border-color: var(--bs-border);
+        background: rgba(32,191,169,.16);
+        border-color: rgba(105,216,232,.34);
     }}
     [data-testid="stSidebar"] [data-testid="stRadio"] label:has(input:checked) {{
-        background: rgba(110,231,210,.13);
-        border-color: rgba(110,231,210,.30);
+        background: linear-gradient(110deg, rgba(32,191,169,.22), rgba(185,165,245,.16));
+        border-color: rgba(105,216,232,.42);
+        box-shadow: inset 3px 0 0 var(--bs-accent);
     }}
 
     h1, h2, h3, h4 {{
@@ -126,8 +134,9 @@ st.markdown(
     .bs-brand-mark {{
         width:48px; height:48px; border-radius:16px; display:flex;
         align-items:center; justify-content:center; font-size:25px;
-        background:linear-gradient(135deg, rgba(110,231,210,.25), rgba(138,168,255,.22));
-        border:1px solid rgba(110,231,210,.30);
+        background:linear-gradient(135deg, rgba(32,191,169,.34), rgba(185,165,245,.34), rgba(105,216,232,.22));
+        border:1px solid rgba(105,216,232,.42);
+        box-shadow:0 8px 28px rgba(32,191,169,.16);
         box-shadow:0 8px 28px rgba(0,0,0,.16);
     }}
     .bs-brand-name {{
@@ -171,16 +180,16 @@ st.markdown(
 
     div.stButton > button, div.stDownloadButton > button,
     [data-testid="stFormSubmitButton"] > button {{
-        border-radius:12px; border:1px solid rgba(110,231,210,.34);
-        background:linear-gradient(135deg, rgba(31,153,143,.96), rgba(63,125,159,.96));
+        border-radius:12px; border:1px solid rgba(105,216,232,.48);
+        background:linear-gradient(115deg, #087F78 0%, #159EB5 55%, #8065C9 100%);
         color:white; font-weight:700; padding:.62rem 1rem;
         transition:transform .18s ease, box-shadow .18s ease;
     }}
     div.stButton > button:hover, div.stDownloadButton > button:hover,
     [data-testid="stFormSubmitButton"] > button:hover {{
         transform:translateY(-2px);
-        box-shadow:0 9px 24px rgba(30,160,150,.22);
-        border-color:rgba(110,231,210,.65); color:white;
+        box-shadow:0 10px 28px rgba(32,191,169,.30);
+        border-color:rgba(255,255,255,.55); color:white;
     }}
     div[data-baseweb="select"] > div,
     div[data-baseweb="input"] > div,
@@ -201,9 +210,11 @@ st.markdown(
     [data-testid="stTabs"] button[aria-selected="true"] {{ color:var(--bs-accent); }}
     .stAlert {{ border-radius:13px; }}
     [data-testid="stMetric"] {{
-        background:var(--bs-panel); border:1px solid var(--bs-border);
+        background:linear-gradient(145deg, var(--bs-panel), var(--bs-panel-soft));
+        border:1px solid var(--bs-border);
         border-radius:17px; padding:15px 17px;
-        box-shadow:0 10px 28px rgba(0,0,0,.07);
+        box-shadow:0 10px 28px rgba(0,0,0,.09), inset 0 1px 0 rgba(255,255,255,.12);
+        position:relative; overflow:hidden;
     }}
     [data-testid="stMetricLabel"] p {{ color:var(--bs-muted) !important; }}
     [data-testid="stMetricValue"] {{ color:var(--bs-text) !important; font-family:'Manrope'; }}
@@ -353,9 +364,9 @@ def show(fig, ax, title, xlabel, ylabel):
     ax.set_xlabel(xlabel, color=MUTED)
     ax.set_ylabel(ylabel, color=MUTED)
     ax.tick_params(colors=MUTED)
-    ax.set_facecolor("none")
+    ax.set_facecolor((0, 0, 0, 0))
     fig.patch.set_alpha(0)
-    ax.grid(axis="y", alpha=0.15, color=MUTED)
+    ax.grid(axis="y", alpha=0.22, color=GRID)
     if ax.get_legend_handles_labels()[0]:
         legend = ax.legend(frameon=False)
         if legend:
@@ -378,7 +389,11 @@ def charts_page(data):
         st.warning("No participants match the filters.")
         return
 
-    colors = dict(zip(GROUPS, ["tab:blue", "tab:orange", "tab:red"]))
+    colors = {
+        "Never smoker": "#20BFA9" if DARK else "#087F78",
+        "Former smoker": "#B9A5F5" if DARK else "#8065C9",
+        "Current smoker": "#FF8278" if DARK else "#D95F59",
+    }
     left, right = st.columns(2)
 
     with left:
