@@ -1,3 +1,5 @@
+plotly>=5.18.0
+streamlit
 numpy
 pandas
 matplotlib
