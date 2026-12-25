@@ -13,6 +13,7 @@ from DataToolkit.model import RACE_ETHNICITY
 from entry_forms import render_entry
 from model_pages import (DATA_PATH, load_model, render_model_results,
                          render_prediction_form)
+from story import render_hero, render_story
 from style import GROUP_COLORS, apply_style
 
 st.set_page_config(page_title="BreatheScope", page_icon="🫁", layout="wide")
@@ -86,7 +87,7 @@ def filter_data(data):
 
 
 def overview_page(data):
-    st.title("BreatheScope: Smoking History and Lung-Function Analytics")
+    render_hero(data)
     st.info("Educational exploration of NHANES 2011-2012. "
             "Not for diagnosis or causal conclusions.")
     if data.empty:
@@ -96,6 +97,7 @@ def overview_page(data):
     first.metric("Participants", f"{len(data):,}")
     second.metric("Mean FEV1", f"{data['fev1'].mean():,.0f} mL")
     third.metric("Mean FEV1/FVC", f"{(data['fev1'] / data['fvc']).mean():.3f}")
+    render_story(data)
     st.dataframe(data.head(10))
 
 
